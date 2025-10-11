@@ -13,6 +13,10 @@ public enum FlowerColor {
 
   @Override
   public String toString() {
+    return this.name();
+  }
+
+  public String getHex() {
     return stringRepresentation;
   }
 }

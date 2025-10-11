@@ -30,11 +30,12 @@ jobs:
       - name: Super-linter
         uses: super-linter/super-linter@v8.2.0 # x-release-please-version
         env:
-          # To report GitHub Actions status checks
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           
-          # Only validate Java files
           VALIDATE_JAVA: true
           
-          # Filter to only check Java files
-          FILTER_REGEX_INCLUDE: .*\.java$
+          VALIDATE_XML: true
+          VALIDATE_YAML: true
+          VALIDATE_JSON: true
+          
+          VALIDATE_MARKDOWN: true
