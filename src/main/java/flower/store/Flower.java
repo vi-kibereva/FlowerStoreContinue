@@ -26,4 +26,11 @@ public class Flower {
         this.price = flower.price;
         this.flowerType = flower.flowerType;
     }
+    public Flower(){
+        sepalLength = 0;
+        color = FlowerColor.NONE;
+        price = 0;
+        flowerType = FlowerType.NONE;
+
+    }
 }
