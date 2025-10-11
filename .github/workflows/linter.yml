@@ -32,3 +32,9 @@ jobs:
         env:
           # To report GitHub Actions status checks
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          
+          # Only validate Java files
+          VALIDATE_JAVA: true
+          
+          # Filter to only check Java files
+          FILTER_REGEX_INCLUDE: .*\.java$
