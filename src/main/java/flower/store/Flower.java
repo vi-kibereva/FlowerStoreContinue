@@ -29,4 +29,13 @@ public class Flower {
   public String getColor() {
     return color.toString();
   }
+  public String getHex(){
+    return color.getHex();
+  }
+
+  @Override
+  public String toString() {
+    return String.format(
+        "%s %s with sepal: %.2f that costs $%.2f", color, flowerType, sepalLength, price);
+  }
 }
