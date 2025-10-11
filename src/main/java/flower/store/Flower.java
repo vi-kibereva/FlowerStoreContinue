@@ -2,10 +2,12 @@ package flower.store;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.AllArgsConstructor;
 
 
 
 @Setter
+@AllArgsConstructor
 public class Flower {
     @Getter
     private double sepalLength;
@@ -17,5 +19,11 @@ public class Flower {
 
     public String getColor() {
         return color.toString();
+    }
+    public Flower(Flower flower){
+        this.sepalLength = flower.sepalLength;
+        this.color = flower.color;
+        this.price = flower.price;
+        this.flowerType = flower.flowerType;
     }
 }
