@@ -1,22 +1,44 @@
 package flower.store;
 
+/**
+ * Enum representing flower colors, each with a corresponding HEX code.
+ */
 public enum FlowerColor {
-  /** Flower colors. */
-  RED("#FF0000"),
-  BLUE("#0000FF"),
-  NONE("NONE");
-  private final String stringRepresentation;
+    /** Red color. */
+    RED("#FF0000"),
+    /** Blue color. */
+    BLUE("#0000FF"),
+    /** No color. */
+    NONE("NONE");
 
-  FlowerColor(String stringRepresentation) {
-    this.stringRepresentation = stringRepresentation;
-  }
+    /** HEX or string representation of the color. */
+    private final String hex;
 
-  @Override
-  public String toString() {
-    return this.name();
-  }
+    /**
+     * Constructor for FlowerColor enum.
+     *
+     * @param hexCode the HEX code or string representation of the color
+     */
+    FlowerColor(final String hexCode) {
+        this.hex = hexCode;
+    }
 
-  public String getHex() {
-    return stringRepresentation;
-  }
+    /**
+     * Returns the name of the color.
+     *
+     * @return color name
+     */
+    @Override
+    public String toString() {
+        return this.name();
+    }
+
+    /**
+     * Returns the HEX code or string representation of the color.
+     *
+     * @return HEX code or string
+     */
+    public String getHex() {
+        return hex;
+    }
 }
