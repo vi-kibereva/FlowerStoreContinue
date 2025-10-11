@@ -15,13 +15,13 @@ public final class StoreTest {
 
     /** Rose flower used in tests. */
     private Flower rose;
-    
+
     /** Tulip flower used in tests. */
     private Flower tulip;
 
     /** Rose pack used in tests. */
     private FlowerPack rosePack;
-    
+
     /** Tulip pack used in tests. */
     private FlowerPack tulipPack;
 
@@ -40,9 +40,9 @@ public final class StoreTest {
         final int roseAmount = 3;
         final int tulipAmount = 2;
 
-        rose = new Flower(rosePrice, FlowerColor.RED, roseSepal, 
+        rose = new Flower(rosePrice, FlowerColor.RED, roseSepal,
                 FlowerType.ROSE);
-        tulip = new Flower(tulipPrice, FlowerColor.BLUE, tulipSepal, 
+        tulip = new Flower(tulipPrice, FlowerColor.BLUE, tulipSepal,
                 FlowerType.TULIP);
 
         rosePack = new FlowerPack(rose, roseAmount);
@@ -62,17 +62,17 @@ public final class StoreTest {
     /** Tests searching flowers by type. */
     @Test
     public void testSearchFlowersByType() {
-        List<Flower> result = store.searchFlowers(FlowerType.ROSE, 
+        List<Flower> result = store.searchFlowers(FlowerType.ROSE,
                 null, -1, -1);
         Assertions.assertEquals(1, result.size());
-        Assertions.assertEquals(FlowerType.ROSE, 
+        Assertions.assertEquals(FlowerType.ROSE,
                 result.get(0).getFlowerType());
     }
 
     /** Tests searching flowers by color. */
     @Test
     public void testSearchFlowersByColor() {
-        List<Flower> result = store.searchFlowers(null, 
+        List<Flower> result = store.searchFlowers(null,
                 FlowerColor.BLUE, -1, -1);
         Assertions.assertEquals(1, result.size());
         Assertions.assertEquals("BLUE", result.get(0).getColor());
@@ -84,10 +84,10 @@ public final class StoreTest {
         final double minPrice = 4.5;
         final double maxPrice = 5.5;
 
-        List<Flower> result = store.searchFlowers(null, null, 
+        List<Flower> result = store.searchFlowers(null, null,
                 minPrice, maxPrice);
         Assertions.assertEquals(1, result.size());
-        Assertions.assertEquals(FlowerType.ROSE, 
+        Assertions.assertEquals(FlowerType.ROSE,
                 result.get(0).getFlowerType());
     }
 
@@ -97,7 +97,7 @@ public final class StoreTest {
         List<FlowerPack> result = store.searchFlowerPacks(
                 FlowerType.TULIP, -1, -1);
         Assertions.assertEquals(1, result.size());
-        Assertions.assertEquals(FlowerType.TULIP, 
+        Assertions.assertEquals(FlowerType.TULIP,
                 result.get(0).getFlower().getFlowerType());
     }
 

@@ -72,11 +72,11 @@ public final class Store {
                                       final double maxPrice) {
         return flowers.stream()
                 .filter(f -> type == null || f.getFlowerType() == type)
-                .filter(f -> color == null 
+                .filter(f -> color == null
                         || f.getColor().equalsIgnoreCase(color.toString()))
-                .filter(f -> (minPrice < 0 
+                .filter(f -> (minPrice < 0
                         || f.getPrice() >= minPrice)
-                        && (maxPrice < 0 
+                        && (maxPrice < 0
                         || f.getPrice() <= maxPrice))
                 .collect(Collectors.toList());
     }
@@ -95,9 +95,9 @@ public final class Store {
         return flowerPacks.stream()
                 .filter(p -> type == null || (p.getFlower() != null
                         && p.getFlower().getFlowerType() == type))
-                .filter(p -> (minPrice < 0 
+                .filter(p -> (minPrice < 0
                         || p.getPrice() >= minPrice)
-                        && (maxPrice < 0 
+                        && (maxPrice < 0
                         || p.getPrice() <= maxPrice))
                 .collect(Collectors.toList());
     }
@@ -137,13 +137,13 @@ public final class Store {
     }
 
     // --- Helper method ---
-    private boolean bucketContainsType(final FlowerBucket bucket, 
+    private boolean bucketContainsType(final FlowerBucket bucket,
                                        final FlowerType type) {
         try {
             var packsField = FlowerBucket.class
                     .getDeclaredField("flowerPacks");
             packsField.setAccessible(true);
-            List<FlowerPack> packs = (List<FlowerPack>) 
+            List<FlowerPack> packs = (List<FlowerPack>)
                     packsField.get(bucket);
             if (packs == null) {
                 return false;

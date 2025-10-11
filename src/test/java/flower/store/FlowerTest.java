@@ -53,7 +53,7 @@ public final class FlowerTest {
         flower.setSepalLength(testSepal);
 
         final String expected = String.format(
-                "RED ROSE with sepal: %.2f that costs $%.2f", 
+                "RED ROSE with sepal: %.2f that costs $%.2f",
                 testSepal, testPrice);
         Assertions.assertEquals(expected, flower.toString());
     }
