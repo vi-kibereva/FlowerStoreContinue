@@ -17,10 +17,10 @@ public enum FlowerColor {
     /**
      * Constructor for FlowerColor enum.
      *
-     * @param hex the HEX code or string representation of the color
+     * @param hexCode the HEX code or string representation of the color
      */
-    FlowerColor(final String hex) {
-        this.hex = hex;
+    FlowerColor(final String hexCode) {
+        this.hex = hexCode;
     }
 
     /**

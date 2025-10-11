@@ -13,12 +13,16 @@ public final class StoreTest {
     /** Store instance for testing. */
     private Store store;
 
-    /** Flowers used in tests. */
+    /** Rose flower used in tests. */
     private Flower rose;
+    
+    /** Tulip flower used in tests. */
     private Flower tulip;
 
-    /** Flower packs used in tests. */
+    /** Rose pack used in tests. */
     private FlowerPack rosePack;
+    
+    /** Tulip pack used in tests. */
     private FlowerPack tulipPack;
 
     /** Flower bucket used in tests. */
@@ -36,11 +40,13 @@ public final class StoreTest {
         final int roseAmount = 3;
         final int tulipAmount = 2;
 
-        rose = new Flower(rosePrice, FlowerColor.RED, roseSepal, FlowerType.ROSE);
-        tulip = new Flower(tulipPrice, FlowerColor.BLUE, tulipSepal, FlowerType.TULIP);
+        rose = new Flower(rosePrice, FlowerColor.RED, roseSepal, 
+                FlowerType.ROSE);
+        tulip = new Flower(tulipPrice, FlowerColor.BLUE, tulipSepal, 
+                FlowerType.TULIP);
 
-        rosePack = new FlowerPack(rose, roseAmount); // price = 3 * 5 = 15
-        tulipPack = new FlowerPack(tulip, tulipAmount); // price = 2 * 4 = 8
+        rosePack = new FlowerPack(rose, roseAmount);
+        tulipPack = new FlowerPack(tulip, tulipAmount);
 
         bucket = new FlowerBucket();
         bucket.addFlowerPack(rosePack);
@@ -56,15 +62,18 @@ public final class StoreTest {
     /** Tests searching flowers by type. */
     @Test
     public void testSearchFlowersByType() {
-        List<Flower> result = store.searchFlowers(FlowerType.ROSE, null, -1, -1);
+        List<Flower> result = store.searchFlowers(FlowerType.ROSE, 
+                null, -1, -1);
         Assertions.assertEquals(1, result.size());
-        Assertions.assertEquals(FlowerType.ROSE, result.get(0).getFlowerType());
+        Assertions.assertEquals(FlowerType.ROSE, 
+                result.get(0).getFlowerType());
     }
 
     /** Tests searching flowers by color. */
     @Test
     public void testSearchFlowersByColor() {
-        List<Flower> result = store.searchFlowers(null, FlowerColor.BLUE, -1, -1);
+        List<Flower> result = store.searchFlowers(null, 
+                FlowerColor.BLUE, -1, -1);
         Assertions.assertEquals(1, result.size());
         Assertions.assertEquals("BLUE", result.get(0).getColor());
     }
@@ -75,17 +84,21 @@ public final class StoreTest {
         final double minPrice = 4.5;
         final double maxPrice = 5.5;
 
-        List<Flower> result = store.searchFlowers(null, null, minPrice, maxPrice);
+        List<Flower> result = store.searchFlowers(null, null, 
+                minPrice, maxPrice);
         Assertions.assertEquals(1, result.size());
-        Assertions.assertEquals(FlowerType.ROSE, result.get(0).getFlowerType());
+        Assertions.assertEquals(FlowerType.ROSE, 
+                result.get(0).getFlowerType());
     }
 
     /** Tests searching flower packs by type. */
     @Test
     public void testSearchFlowerPacksByType() {
-        List<FlowerPack> result = store.searchFlowerPacks(FlowerType.TULIP, -1, -1);
+        List<FlowerPack> result = store.searchFlowerPacks(
+                FlowerType.TULIP, -1, -1);
         Assertions.assertEquals(1, result.size());
-        Assertions.assertEquals(FlowerType.TULIP, result.get(0).getFlower().getFlowerType());
+        Assertions.assertEquals(FlowerType.TULIP, 
+                result.get(0).getFlower().getFlowerType());
     }
 
     /** Tests searching flower buckets by total price. */
@@ -95,22 +108,25 @@ public final class StoreTest {
         final double maxPrice = 30;
         final double expectedPrice = 23.0;
 
-        List<FlowerBucket> result = store.searchBucketsByPrice(minPrice, maxPrice);
+        List<FlowerBucket> result = store.searchBucketsByPrice(
+                minPrice, maxPrice);
         Assertions.assertEquals(1, result.size());
         Assertions.assertEquals(expectedPrice, result.get(0).getPrice());
 
-        final String expectedStr = 
-            "FlowerBucket: 2 packs\n" +
-            "  3 RED ROSES with sepal of length 10.00 for the price of $15.00\n" +
-            "  2 BLUE TULIPS with sepal of length 8.00 for the price of $8.00\n" +
-            "Total price: $23.00";
+        final String expectedStr = "FlowerBucket: 2 packs\n"
+            + "  3 RED ROSES with sepal of length 10.00 for the price "
+            + "of $15.00\n"
+            + "  2 BLUE TULIPS with sepal of length 8.00 for the price "
+            + "of $8.00\n"
+            + "Total price: $23.00";
         Assertions.assertEquals(expectedStr, result.get(0).toString());
     }
 
     /** Tests searching buckets by flower type. */
     @Test
     public void testSearchBucketsByFlowerType() {
-        List<FlowerBucket> result = store.searchBucketsByFlowerType(FlowerType.ROSE);
+        List<FlowerBucket> result = store.searchBucketsByFlowerType(
+                FlowerType.ROSE);
         Assertions.assertEquals(1, result.size());
     }
 }

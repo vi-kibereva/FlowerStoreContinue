@@ -6,7 +6,8 @@ import java.util.stream.Collectors;
 import lombok.Getter;
 
 /**
- * Represents a flower store that contains flowers, flower packs, and flower buckets.
+ * Represents a flower store that contains flowers, flower packs,
+ * and flower buckets.
  * Provides methods to add items and search by various criteria.
  */
 public final class Store {
@@ -71,9 +72,12 @@ public final class Store {
                                       final double maxPrice) {
         return flowers.stream()
                 .filter(f -> type == null || f.getFlowerType() == type)
-                .filter(f -> color == null || f.getColor().equalsIgnoreCase(color.toString()))
-                .filter(f -> (minPrice < 0 || f.getPrice() >= minPrice)
-                        && (maxPrice < 0 || f.getPrice() <= maxPrice))
+                .filter(f -> color == null 
+                        || f.getColor().equalsIgnoreCase(color.toString()))
+                .filter(f -> (minPrice < 0 
+                        || f.getPrice() >= minPrice)
+                        && (maxPrice < 0 
+                        || f.getPrice() <= maxPrice))
                 .collect(Collectors.toList());
     }
 
@@ -91,8 +95,10 @@ public final class Store {
         return flowerPacks.stream()
                 .filter(p -> type == null || (p.getFlower() != null
                         && p.getFlower().getFlowerType() == type))
-                .filter(p -> (minPrice < 0 || p.getPrice() >= minPrice)
-                        && (maxPrice < 0 || p.getPrice() <= maxPrice))
+                .filter(p -> (minPrice < 0 
+                        || p.getPrice() >= minPrice)
+                        && (maxPrice < 0 
+                        || p.getPrice() <= maxPrice))
                 .collect(Collectors.toList());
     }
 
@@ -112,12 +118,15 @@ public final class Store {
     }
 
     /**
-     * Search for buckets that contain at least one pack of the given flower type.
+     * Search for buckets that contain at least one pack of the given
+     * flower type.
      *
-     * @param type the flower type to search for, or null to return all buckets
+     * @param type the flower type to search for, or null to return
+     *             all buckets
      * @return list of matching flower buckets
      */
-    public List<FlowerBucket> searchBucketsByFlowerType(final FlowerType type) {
+    public List<FlowerBucket> searchBucketsByFlowerType(
+            final FlowerType type) {
         if (type == null) {
             return new ArrayList<>(flowerBuckets);
         }
@@ -128,11 +137,14 @@ public final class Store {
     }
 
     // --- Helper method ---
-    private boolean bucketContainsType(final FlowerBucket bucket, final FlowerType type) {
+    private boolean bucketContainsType(final FlowerBucket bucket, 
+                                       final FlowerType type) {
         try {
-            var packsField = FlowerBucket.class.getDeclaredField("flowerPacks");
+            var packsField = FlowerBucket.class
+                    .getDeclaredField("flowerPacks");
             packsField.setAccessible(true);
-            List<FlowerPack> packs = (List<FlowerPack>) packsField.get(bucket);
+            List<FlowerPack> packs = (List<FlowerPack>) 
+                    packsField.get(bucket);
             if (packs == null) {
                 return false;
             }

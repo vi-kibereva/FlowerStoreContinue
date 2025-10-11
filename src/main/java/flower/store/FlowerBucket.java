@@ -41,7 +41,8 @@ public final class FlowerBucket {
     }
 
     /**
-     * Returns a string representation of the bucket, listing all flower packs and total price.
+     * Returns a string representation of the bucket,
+     * listing all flower packs and total price.
      *
      * @return formatted bucket description
      */

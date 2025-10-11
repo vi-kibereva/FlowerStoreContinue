@@ -38,7 +38,7 @@ public final class FlowerTest {
     public void testColor() {
         FlowerColor color = FlowerColor.RED;
         flower.setColor(color);
-        Assertions.assertEquals("RED", flower.getColor()); // Assuming getColor now returns name
+        Assertions.assertEquals("RED", flower.getColor());
     }
 
     /** Tests the string representation of a flower. */
@@ -52,7 +52,9 @@ public final class FlowerTest {
         flower.setPrice(testPrice);
         flower.setSepalLength(testSepal);
 
-        final String expected = String.format("RED ROSE with sepal: %.2f that costs $%.2f", testSepal, testPrice);
+        final String expected = String.format(
+                "RED ROSE with sepal: %.2f that costs $%.2f", 
+                testSepal, testPrice);
         Assertions.assertEquals(expected, flower.toString());
     }
 }
