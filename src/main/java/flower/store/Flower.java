@@ -12,7 +12,7 @@ public class Flower {
   @Getter private double price;
   @Getter private FlowerType flowerType;
 
-    public Flower() {
+  public Flower() {
     sepalLength = 0;
     color = FlowerColor.NONE;
     price = 0;
@@ -25,6 +25,7 @@ public class Flower {
     this.price = flower.price;
     this.flowerType = flower.flowerType;
   }
+
   public String getColor() {
     return color.toString();
   }
